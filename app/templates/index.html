@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-powered lung cancer risk assessment tool using machine learning. Input your health data for an instant, explainable risk prediction.">
+    <title>LungGuard AI — Lung Cancer Risk Assessment</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<!-- ═══════════════════════ BACKGROUND ═══════════════════════ -->
+<div class="bg-gradient"></div>
+<div class="bg-grid"></div>
+
+<!-- ═══════════════════════ APP CONTAINER ═══════════════════════ -->
+<div class="app-container">
+
+    <!-- ─── Header ──────────────────────────────────────────── -->
+    <header class="app-header">
+        <div class="logo">
+            <div class="logo-icon">
+                <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="20" cy="20" r="18" stroke="url(#logoGrad)" stroke-width="2.5" fill="rgba(20,184,166,0.1)"/>
+                    <path d="M20 10 C16 10, 12 14, 12 18 C12 22, 14 26, 20 30 C26 26, 28 22, 28 18 C28 14, 24 10, 20 10Z"
+                          fill="url(#logoGrad)" opacity="0.8"/>
+                    <path d="M20 14 L20 26 M16 20 L24 20" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+                    <defs>
+                        <linearGradient id="logoGrad" x1="0" y1="0" x2="40" y2="40">
+                            <stop offset="0%" stop-color="#14b8a6"/>
+                            <stop offset="100%" stop-color="#6366f1"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+            <div class="logo-text">
+                <h1>LungGuard <span class="accent">AI</span></h1>
+                <p class="tagline">Intelligent Pulmonary Risk Assessment</p>
+            </div>
+        </div>
+        <div class="header-badge">
+            <span class="badge-dot"></span>
+            <span>ML-Powered</span>
+        </div>
+    </header>
+
+    <!-- ─── Hero Section ────────────────────────────────────── -->
+    <section class="hero">
+        <p class="hero-description">
+            Powered by a <strong>Random Forest</strong> model trained on clinical data with
+            <strong>90% accuracy</strong>. Enter your health information below for an instant,
+            AI-driven risk assessment with full explainability.
+        </p>
+        <div class="hero-stats">
+            <div class="stat-item">
+                <span class="stat-value">90.1%</span>
+                <span class="stat-label">Accuracy</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-value">0.927</span>
+                <span class="stat-label">AUC-ROC</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-value">12</span>
+                <span class="stat-label">Risk Factors</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-value">4,978</span>
+                <span class="stat-label">Training Samples</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── Assessment Form ─────────────────────────────────── -->
+    <main>
+        <form id="riskForm" novalidate>
+            <h2 class="section-title">
+                <span class="section-icon">📋</span>
+                Health Assessment Form
+            </h2>
+
+            <div class="form-grid">
+
+                <!-- ── Group 1: Demographics ── -->
+                <div class="form-group glass-card">
+                    <h3 class="group-title">
+                        <span class="group-icon">👤</span>
+                        Demographics
+                    </h3>
+
+                    <div class="field" id="field-GENDER">
+                        <div class="field-header">
+                            <label>Gender</label>
+                            <span class="tooltip-trigger" data-tooltip="Biological sex">ⓘ</span>
+                        </div>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="GENDER" value="1" checked>
+                                <span class="radio-custom"></span>
+                                <span>Male</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="GENDER" value="0">
+                                <span class="radio-custom"></span>
+                                <span>Female</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ── Group 2: Lifestyle & Environment ── -->
+                <div class="form-group glass-card">
+                    <h3 class="group-title">
+                        <span class="group-icon">🌍</span>
+                        Lifestyle & Environment
+                    </h3>
+
+                    <div class="field" id="field-SMOKING">
+                        <div class="field-header">
+                            <label for="SMOKING">Smoking Status</label>
+                            <span class="tooltip-trigger" data-tooltip="Your current smoking status">ⓘ</span>
+                        </div>
+                        <div class="select-wrapper">
+                            <select id="SMOKING" name="SMOKING">
+                                <option value="0">Never Smoked</option>
+                                <option value="1">Former Smoker</option>
+                                <option value="2">Current Smoker</option>
+                            </select>
+                            <span class="select-arrow">▾</span>
+                        </div>
+                    </div>
+
+                    <div class="field" id="field-ALCOHOL_CONSUMPTION">
+                        <div class="field-header">
+                            <label for="ALCOHOL_CONSUMPTION">Alcohol Consumption</label>
+                            <span class="tooltip-trigger" data-tooltip="Regular consumption of alcoholic beverages">ⓘ</span>
+                        </div>
+                        <div class="toggle-row">
+                            <span class="toggle-label-text">No</span>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="ALCOHOL_CONSUMPTION" name="ALCOHOL_CONSUMPTION">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <span class="toggle-label-text">Yes</span>
+                        </div>
+                    </div>
+
+                    <div class="field" id="field-EXPOSURE_TO_POLLUTION">
+                        <div class="field-header">
+                            <label for="EXPOSURE_TO_POLLUTION">Pollution Exposure</label>
+                            <span class="tooltip-trigger" data-tooltip="Regular exposure to air pollution, dust, or chemical fumes">ⓘ</span>
+                        </div>
+                        <div class="toggle-row">
+                            <span class="toggle-label-text">No</span>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="EXPOSURE_TO_POLLUTION" name="EXPOSURE_TO_POLLUTION">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <span class="toggle-label-text">Yes</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ── Group 3: Symptoms ── -->
+                <div class="form-group glass-card">
+                    <h3 class="group-title">
+                        <span class="group-icon">🩺</span>
+                        Symptoms
+                    </h3>
+
+                    <div class="field" id="field-THROAT_DISCOMFORT">
+                        <div class="field-header">
+                            <label for="THROAT_DISCOMFORT">Throat Discomfort</label>
+                            <span class="tooltip-trigger" data-tooltip="Persistent sore throat, scratchiness, or irritation">ⓘ</span>
+                        </div>
+                        <div class="toggle-row">
+                            <span class="toggle-label-text">No</span>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="THROAT_DISCOMFORT" name="THROAT_DISCOMFORT">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <span class="toggle-label-text">Yes</span>
+                        </div>
+                    </div>
+
+                    <div class="field" id="field-BREATHING_ISSUE">
+                        <div class="field-header">
+                            <label for="BREATHING_ISSUE">Breathing Difficulties</label>
+                            <span class="tooltip-trigger" data-tooltip="Shortness of breath, wheezing, or labored breathing">ⓘ</span>
+                        </div>
+                        <div class="toggle-row">
+                            <span class="toggle-label-text">No</span>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="BREATHING_ISSUE" name="BREATHING_ISSUE">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <span class="toggle-label-text">Yes</span>
+                        </div>
+                    </div>
+
+                    <div class="field" id="field-ENERGY_LEVEL">
+                        <div class="field-header">
+                            <label for="ENERGY_LEVEL">Energy Level</label>
+                            <span class="tooltip-trigger" data-tooltip="Self-assessed daily energy level (lower = more fatigued)">ⓘ</span>
+                        </div>
+                        <div class="slider-container">
+                            <input type="range" id="ENERGY_LEVEL" name="ENERGY_LEVEL"
+                                   min="23" max="83" value="55" step="1">
+                            <div class="slider-info">
+                                <span class="slider-min">Low (23)</span>
+                                <span class="slider-current" id="energyDisplay">55</span>
+                                <span class="slider-max">High (83)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ── Group 4: Health Conditions & Family History ── -->
+                <div class="form-group glass-card">
+                    <h3 class="group-title">
+                        <span class="group-icon">🧬</span>
+                        Health & Family History
+                    </h3>
+
+                    <div class="field" id="field-IMMUNE_WEAKNESS">
+                        <div class="field-header">
+                            <label for="IMMUNE_WEAKNESS">Immune System Weakness</label>
+                            <span class="tooltip-trigger" data-tooltip="Frequent infections or slow recovery indicating weak immunity">ⓘ</span>
+                        </div>
+                        <div class="toggle-row">
+                            <span class="toggle-label-text">No</span>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="IMMUNE_WEAKNESS" name="IMMUNE_WEAKNESS">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <span class="toggle-label-text">Yes</span>
+                        </div>
+                    </div>
+
+                    <div class="field" id="field-MENTAL_STRESS">
+                        <div class="field-header">
+                            <label for="MENTAL_STRESS">Mental Stress</label>
+                            <span class="tooltip-trigger" data-tooltip="Experiencing significant psychological or emotional stress">ⓘ</span>
+                        </div>
+                        <div class="toggle-row">
+                            <span class="toggle-label-text">No</span>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="MENTAL_STRESS" name="MENTAL_STRESS">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <span class="toggle-label-text">Yes</span>
+                        </div>
+                    </div>
+
+                    <div class="field" id="field-STRESS_IMMUNE">
+                        <div class="field-header">
+                            <label for="STRESS_IMMUNE">Stress-Related Immune Issues</label>
+                            <span class="tooltip-trigger" data-tooltip="Whether chronic stress has weakened your immune system">ⓘ</span>
+                        </div>
+                        <div class="toggle-row">
+                            <span class="toggle-label-text">No</span>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="STRESS_IMMUNE" name="STRESS_IMMUNE">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <span class="toggle-label-text">Yes</span>
+                        </div>
+                    </div>
+
+                    <div class="field" id="field-FAMILY_HISTORY">
+                        <div class="field-header">
+                            <label for="FAMILY_HISTORY">Family Lung Disease History</label>
+                            <span class="tooltip-trigger" data-tooltip="Whether close family members had lung disease">ⓘ</span>
+                        </div>
+                        <div class="toggle-row">
+                            <span class="toggle-label-text">No</span>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="FAMILY_HISTORY" name="FAMILY_HISTORY">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <span class="toggle-label-text">Yes</span>
+                        </div>
+                    </div>
+
+                    <div class="field" id="field-SMOKING_FAMILY_HISTORY">
+                        <div class="field-header">
+                            <label for="SMOKING_FAMILY_HISTORY">Family Smoking History</label>
+                            <span class="tooltip-trigger" data-tooltip="Whether close family members smoke or smoked">ⓘ</span>
+                        </div>
+                        <div class="toggle-row">
+                            <span class="toggle-label-text">No</span>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="SMOKING_FAMILY_HISTORY" name="SMOKING_FAMILY_HISTORY">
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <span class="toggle-label-text">Yes</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div><!-- /form-grid -->
+
+            <!-- Submit Button -->
+            <div class="submit-container">
+                <button type="submit" id="predictBtn" class="btn-primary">
+                    <span class="btn-icon">🔍</span>
+                    <span class="btn-text">Assess My Risk</span>
+                    <span class="btn-loader hidden" id="btnLoader">
+                        <span class="spinner"></span>
+                    </span>
+                </button>
+            </div>
+
+        </form>
+
+        <!-- ─── Results Section (hidden initially) ──────────── -->
+        <section id="results" class="results-section hidden">
+            <h2 class="section-title">
+                <span class="section-icon">📊</span>
+                Assessment Results
+            </h2>
+
+            <div id="results-content">
+                <!-- Risk Gauge Card -->
+                <div class="result-card glass-card gauge-card" id="gaugeCard">
+                    <h3 class="card-title">Risk Score</h3>
+                    <div class="gauge-container">
+                        <svg class="gauge-svg" viewBox="0 0 240 140">
+                            <!-- Gradient definitions -->
+                            <defs>
+                                <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#22c55e"/>
+                                    <stop offset="50%" stop-color="#f59e0b"/>
+                                    <stop offset="100%" stop-color="#ef4444"/>
+                                </linearGradient>
+                            </defs>
+                            <!-- Background arc -->
+                            <path class="gauge-bg"
+                                  d="M 30 120 A 90 90 0 0 1 210 120"
+                                  fill="none" stroke="rgba(255,255,255,0.08)"
+                                  stroke-width="16" stroke-linecap="round"/>
+                            <!-- Foreground arc (animated) -->
+                            <path class="gauge-fill" id="gaugeFill"
+                                  d="M 30 120 A 90 90 0 0 1 210 120"
+                                  fill="none" stroke="url(#gaugeGradient)"
+                                  stroke-width="16" stroke-linecap="round"
+                                  stroke-dasharray="282.74" stroke-dashoffset="282.74"/>
+                            <!-- Percentage text -->
+                            <text id="gaugePercent" x="120" y="95"
+                                  text-anchor="middle" class="gauge-percent-text">0%</text>
+                            <!-- Risk level text -->
+                            <text id="gaugeLabel" x="120" y="118"
+                                  text-anchor="middle" class="gauge-label-text">—</text>
+                        </svg>
+                    </div>
+                    <p class="risk-advice" id="riskAdvice"></p>
+                </div>
+
+                <!-- SHAP Explanation Card -->
+                <div class="result-card glass-card shap-card" id="shapCard">
+                    <h3 class="card-title">Risk Factor Analysis</h3>
+                    <p class="card-subtitle">How each factor influenced your prediction</p>
+                    <div id="shapChart" class="shap-chart"></div>
+                    <div class="shap-legend">
+                        <span class="legend-item">
+                            <span class="legend-dot risk-increase"></span>
+                            Increases Risk
+                        </span>
+                        <span class="legend-item">
+                            <span class="legend-dot risk-decrease"></span>
+                            Decreases Risk
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Summary Card -->
+                <div class="result-card glass-card summary-card" id="summaryCard">
+                    <h3 class="card-title">Personalized Summary</h3>
+                    <div class="summary-content" id="summaryContent"></div>
+                </div>
+            </div>
+
+            <!-- PDF Download Button -->
+            <div class="submit-container">
+                <button type="button" id="downloadPdf" class="btn-secondary">
+                    <span class="btn-icon">📄</span>
+                    <span class="btn-text">Download PDF Report</span>
+                </button>
+                <button type="button" id="newAssessment" class="btn-outline">
+                    <span class="btn-icon">🔄</span>
+                    <span class="btn-text">New Assessment</span>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- ─── Footer ──────────────────────────────────────────── -->
+    <footer class="app-footer">
+        <div class="disclaimer">
+            <span class="disclaimer-icon">⚠️</span>
+            <p>
+                <strong>Disclaimer:</strong> This tool is designed for <strong>educational and research purposes only</strong>.
+                It does not constitute medical advice, diagnosis, or treatment. The predictions are based on
+                statistical models and should not replace professional medical consultation.
+                Always consult a qualified healthcare provider for medical decisions.
+            </p>
+        </div>
+        <div class="footer-meta">
+            <span>WQD7001 Group 8 — Data Science Project</span>
+            <span>•</span>
+            <span>Model: Random Forest (Accuracy: 90.1%)</span>
+        </div>
+    </footer>
+
+</div><!-- /app-container -->
+
+<!-- ═══════════════════════ SCRIPTS ═══════════════════════ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="/static/js/main.js"></script>
+
+</body>
+</html>

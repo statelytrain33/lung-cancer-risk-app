@@ -1,0 +1,61 @@
+{
+  "feature_order": [
+    "SMOKING",
+    "SMOKING_FAMILY_HISTORY",
+    "THROAT_DISCOMFORT",
+    "BREATHING_ISSUE",
+    "ENERGY_LEVEL",
+    "STRESS_IMMUNE",
+    "FAMILY_HISTORY",
+    "IMMUNE_WEAKNESS",
+    "MENTAL_STRESS",
+    "EXPOSURE_TO_POLLUTION",
+    "GENDER",
+    "ALCOHOL_CONSUMPTION"
+  ],
+  "scaler": {
+    "energy_level_mean": 55.0505900134541,
+    "energy_level_std": 7.484766617814619
+  },
+  "feature_labels": {
+    "SMOKING": "Smoking Status",
+    "SMOKING_FAMILY_HISTORY": "Family Smoking History",
+    "THROAT_DISCOMFORT": "Throat Discomfort",
+    "BREATHING_ISSUE": "Breathing Difficulties",
+    "ENERGY_LEVEL": "Energy Level",
+    "STRESS_IMMUNE": "Stress-Related Immune Issues",
+    "FAMILY_HISTORY": "Family Lung Disease History",
+    "IMMUNE_WEAKNESS": "Immune System Weakness",
+    "MENTAL_STRESS": "Mental Stress",
+    "EXPOSURE_TO_POLLUTION": "Pollution Exposure",
+    "GENDER": "Gender",
+    "ALCOHOL_CONSUMPTION": "Alcohol Consumption"
+  },
+  "feature_tooltips": {
+    "SMOKING": "Your current smoking status",
+    "SMOKING_FAMILY_HISTORY": "Whether close family members smoke or smoked",
+    "THROAT_DISCOMFORT": "Persistent sore throat, scratchiness, or irritation",
+    "BREATHING_ISSUE": "Shortness of breath, wheezing, or labored breathing",
+    "ENERGY_LEVEL": "Self-assessed daily energy level (lower = more fatigued)",
+    "STRESS_IMMUNE": "Whether chronic stress has weakened your immune system",
+    "FAMILY_HISTORY": "Whether close family members had lung disease",
+    "IMMUNE_WEAKNESS": "Frequent infections or slow recovery indicating weak immunity",
+    "MENTAL_STRESS": "Experiencing significant psychological or emotional stress",
+    "EXPOSURE_TO_POLLUTION": "Regular exposure to air pollution, dust, or chemical fumes",
+    "GENDER": "Biological sex",
+    "ALCOHOL_CONSUMPTION": "Regular consumption of alcoholic beverages"
+  },
+  "model_info": {
+    "name": "Random Forest",
+    "params": {
+      "max_depth": 10,
+      "min_samples_split": 2,
+      "n_estimators": 100
+    },
+    "accuracy": 0.9006,
+    "f1_score": 0.8794,
+    "auc_roc": 0.9273,
+    "n_features": 12,
+    "training_samples": 4722
+  }
+}
